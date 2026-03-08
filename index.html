@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nimish Vaibhav — ITOM & ITAM Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #060c14;
+    --surface: #0b1624;
+    --surface2: #0f1f33;
+    --border: rgba(0,200,180,0.12);
+    --accent: #00c8b4;
+    --accent2: #f0a500;
+    --accent3: #3a7fff;
+    --text: #e2eaf5;
+    --muted: #637a96;
+    --card: rgba(11,22,36,0.85);
+    --glow: rgba(0,200,180,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,180,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,180,0.04) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(6,12,20,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+  .nav-links a {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── WRAPPER ── */
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 100px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,200,180,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-orb2 {
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(58,127,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,200,180,0.08);
+    border: 1px solid rgba(0,200,180,0.25);
+    border-radius: 20px;
+    padding: 5px 14px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-bottom: 28px;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,200,180,0.5); }
+    50% { opacity: 0.7; box-shadow: 0 0 0 5px rgba(0,200,180,0); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    animation: fadeUp 0.7s ease 0.1s both;
+  }
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent3) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 620px;
+    margin-top: 20px;
+    animation: fadeUp 0.7s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 48px;
+    animation: fadeUp 0.7s ease 0.3s both;
+  }
+  .hero-stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--accent);
+  }
+  .hero-stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-top: 2px;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    animation: fadeUp 0.7s ease 0.4s both;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--bg);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    letter-spacing: 0.04em;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    padding: 13px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    padding: 100px 0;
+    position: relative;
+    z-index: 1;
+  }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.9rem, 3.5vw, 2.7rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 560px;
+    margin-top: 14px;
+    font-weight: 300;
+  }
+  .section-header { margin-bottom: 56px; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── VALUE PILLARS ── */
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .pillar-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .pillar-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s ease;
+  }
+  .pillar-card:hover::before { transform: scaleX(1); }
+  .pillar-card:hover {
+    border-color: rgba(0,200,180,0.3);
+    transform: translateY(-4px);
+  }
+  .pillar-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    background: rgba(0,200,180,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+  }
+  .pillar-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .pillar-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  /* ── OUTCOME TICKER ── */
+  .ticker-section {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 0;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .ticker-track {
+    display: flex;
+    gap: 60px;
+    white-space: nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+  .ticker-item span.highlight {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .ticker-dot {
+    color: var(--accent);
+    font-size: 1rem;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── CAPABILITY DEEP-DIVE ── */
+  .capability-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cap-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px;
+    transition: border-color 0.3s;
+  }
+  .cap-card:hover { border-color: rgba(0,200,180,0.25); }
+  .cap-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .cap-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--accent);
+    background: rgba(0,200,180,0.08);
+    border: 1px solid rgba(0,200,180,0.2);
+    border-radius: 4px;
+    padding: 3px 8px;
+    letter-spacing: 0.1em;
+  }
+  .cap-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .cap-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .cap-list li {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .cap-list li::before {
+    content: '→';
+    color: var(--accent);
+    flex-shrink: 0;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    margin-top: 2px;
+  }
+
+  /* ── OUTCOMES METRICS ── */
+  .metrics-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .metric-block {
+    background: var(--surface);
+    padding: 36px 28px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .metric-block:hover { background: var(--surface2); }
+  .metric-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .metric-label {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  /* ── EXPERIENCE TIMELINE ── */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    position: relative;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+  }
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0 40px 40px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 46px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(0,200,180,0.15);
+  }
+  .timeline-meta {
+    padding-top: 4px;
+  }
+  .timeline-co {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .timeline-period {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    margin-top: 6px;
+  }
+  .timeline-role {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .timeline-body h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .timeline-outcomes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .outcome-row {
+    display: flex;
+    gap: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .outcome-row::before {
+    content: '◆';
+    color: var(--accent2);
+    font-size: 0.5rem;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  /* ── EXPERTISE TAGS ── */
+  .tags-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 32px;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    padding: 6px 14px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .tag:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,200,180,0.06);
+  }
+  .tag.featured {
+    border-color: rgba(0,200,180,0.3);
+    color: var(--accent);
+    background: rgba(0,200,180,0.08);
+  }
+
+  /* ── CERTS ── */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    transition: border-color 0.3s;
+  }
+  .cert-card:hover { border-color: rgba(240,165,0,0.35); }
+  .cert-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(240,165,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+  .cert-name {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.83rem;
+    font-weight: 500;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .cert-issuer {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--accent2);
+    letter-spacing: 0.1em;
+    margin-top: 4px;
+  }
+
+  /* ── CTA SECTION ── */
+  .cta-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 72px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 400px; height: 200px;
+    background: radial-gradient(ellipse, rgba(0,200,180,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta-section h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    letter-spacing: -0.02em;
+  }
+  .cta-section p {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 480px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+  }
+  .cta-contact {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+  }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .contact-item:hover { color: var(--accent); }
+  .contact-item .dot {
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 32px 0;
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid var(--border);
+  }
+  .footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .footer-copy {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 14px 20px; }
+    .nav-links { display: none; }
+    .wrapper { padding: 0 18px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .capability-grid { grid-template-columns: 1fr; }
+    .metrics-strip { grid-template-columns: 1fr 1fr; }
+    .timeline-item { grid-template-columns: 1fr; gap: 12px; }
+    .certs-grid { grid-template-columns: 1fr 1fr; }
+    .hero-stats { gap: 24px; flex-wrap: wrap; }
+    .cta-section { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nimish Vaibhav // ITOM &amp; ITAM Expert</div>
+  <ul class="nav-links">
+    <li><a href="#value">Value</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb"></div>
+  <div class="hero-orb2"></div>
+  <div class="wrapper">
+    <h1>
+      Turning IT Complexity<br>
+      into <span>Operational Excellence</span>
+    </h1>
+    <p class="hero-sub">
+      Senior Technical Consultant specializing in ServiceNow ITOM &amp; ITAM — I help enterprises reduce event noise, shorten MTTR, and build a CMDB that actually powers better decisions.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-val">10+</div>
+        <div class="hero-stat-label">Years in Enterprise IT</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">6</div>
+        <div class="hero-stat-label">ServiceNow CIS Certifications</div>
+      </div>
+      <div>
+        <div class="hero-stat-val">2×</div>
+        <div class="hero-stat-label">ServiceNow Llama Award</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#value" class="btn-primary">See the Value I Deliver →</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-section">
+  <div class="ticker-track">
+    <!-- duplicated for infinite loop -->
+    <div class="ticker-item"><span class="highlight">Reduced Event Noise</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Faster MTTD &amp; MTTR <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">CMDB as a System of Record</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Proactive AIOps Correlation <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Hybrid Infrastructure Visibility</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Reduced Technical Debt <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Platform-Native Solutions</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">C-Level Stakeholder Alignment <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Accelerated Time to Value</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Reduced Event Noise <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Faster MTTD &amp; MTTR</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">CMDB as a System of Record <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Proactive AIOps Correlation</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Hybrid Infrastructure Visibility <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">Reduced Technical Debt</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Platform-Native Solutions <span class="ticker-dot">·</span></div>
+    <div class="ticker-item"><span class="highlight">C-Level Stakeholder Alignment</span><span class="ticker-dot">·</span></div>
+    <div class="ticker-item">Accelerated Time to Value <span class="ticker-dot">·</span></div>
+  </div>
+</div>
+
+<!-- VALUE PILLARS -->
+<section id="value">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-label">// 01 — Business Value</div>
+      <h2 class="section-title">What I Deliver to Organization</h2>
+      <p class="section-desc">Every engagement is anchored in measurable business outcomes — not just platform configuration.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-icon">⚡</div>
+        <h3>Faster Incident Resolution</h3>
+        <p>By eliminating alert noise and correlating events to business services, operations teams focus only on what matters — reducing MTTR and minimizing revenue-impacting downtime.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-icon">🔭</div>
+        <h3>Full Infrastructure Visibility</h3>
+        <p>End-to-end Discovery and Service Mapping across hybrid, cloud, and on-prem environments means no more blind spots. Accurate data drives confident decisions in change, incident, and problem management.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-icon">🧠</div>
+        <h3>From Reactive to Predictive Operations</h3>
+        <p>AIOps capabilities — anomaly detection, alert clustering, and probable root cause — enable operations teams to resolve issues before they escalate to service-affecting incidents.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-1">
+        <div class="pillar-icon">🏛️</div>
+        <h3>CMDB You Can Actually Trust</h3>
+        <p>Rigorously governed CI data underpins every downstream process — from change risk assessment to compliance reporting. A trusted CMDB is the foundation for everything else in ServiceNow.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-2">
+        <div class="pillar-icon">💰</div>
+        <h3>Controlled Software Spend</h3>
+        <p>Software Asset Management implementations give organizations complete license visibility — eliminating audit risk, identifying reclaim opportunities, and optimizing software investments across the enterprise.</p>
+      </div>
+      <div class="pillar-card reveal reveal-delay-3">
+        <div class="pillar-icon">📉</div>
+        <h3>Lower Long-Term Technical Debt</h3>
+        <p>Platform-native solutions over custom development means upgrades are smooth, maintenance is predictable, and the platform keeps delivering value without ballooning support costs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- METRICS -->
+<section>
+  <div class="wrapper">
+    <div class="section-header reveal" style="text-align:center; margin: 0 auto 48px;">
+      <div class="section-label" style="text-align:center;">// Impact at a Glance</div>
+      <h2 class="section-title" style="text-align:center;">Outcomes Delivered</h2>
+    </div>
+    <div class="metrics-strip reveal">
+      <div class="metric-block">
+        <div class="metric-num">↓75%</div>
+        <div class="metric-label">Typical Alert Noise Reduction Through Event Correlation</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-num">3×</div>
+        <div class="metric-label">Faster Root Cause Identification with HLA &amp; AIOps</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-num">95%+</div>
+        <div class="metric-label">CMDB Accuracy Targets Established via IRE &amp; Data Governance</div>
+      </div>
+      <div class="metric-block">
+        <div class="metric-num">100%</div>
+        <div class="metric-label">Platform-Native Solutions — Zero Custom Code Sprawl</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CAPABILITIES -->
+<section id="capabilities">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-label">// 02 — Capabilities</div>
+      <h2 class="section-title">What I Bring to the Table</h2>
+      <p class="section-desc">Deep, certified expertise across the ServiceNow ITOM &amp; ITAM stack — from architecture to delivery.</p>
+    </div>
+
+    <div class="capability-grid">
+      <div class="cap-card reveal">
+        <div class="cap-header">
+          <span class="cap-tag">DISCOVERY · ACC · SERVICE MAPPING</span>
+        </div>
+        <h3>Discovery, Agent Client Collector &amp; Service Mapping</h3>
+        <ul class="cap-list">
+          <li>Architect Discovery solutions with credential management, probe/pattern tuning, and schedule optimization across hybrid and multi-cloud environments</li>
+          <li>Deploy Agent Client Collector for lightweight, continuous endpoint visibility without reliance on agentless probes</li>
+          <li>Develop custom Discovery patterns for non-standard infrastructure to close visibility blind spots</li>
+          <li>Build Service Maps that accurately reflect business service dependencies for confident impact analysis</li>
+        </ul>
+      </div>
+      <div class="cap-card reveal reveal-delay-1">
+        <div class="cap-header">
+          <span class="cap-tag">CMDB / CSDM</span>
+        </div>
+        <h3>CMDB &amp; CSDM Governance</h3>
+        <ul class="cap-list">
+          <li>Design IRE rules, data quality frameworks, and CI uniqueness/completeness standards that transform the CMDB into a trusted system of record</li>
+          <li>Align CMDB to CSDM to establish a service-aware foundation powering incident, change, and problem management</li>
+          <li>Build KPIs, health dashboards, and maturity models that give leadership measurable confidence in data reliability</li>
+          <li>Integrate CMDB with cloud platforms, monitoring tools, asset systems, and CI/CD pipelines to automate CI lifecycle management</li>
+        </ul>
+      </div>
+      <div class="cap-card reveal">
+        <div class="cap-header">
+          <span class="cap-tag">EVENT MANAGEMENT · AIOPS</span>
+        </div>
+        <h3>Event Management &amp; AIOps</h3>
+        <ul class="cap-list">
+          <li>Ingest and normalize events from MID Server, SNMP, syslog, REST, and webhooks into a single actionable operational view</li>
+          <li>Design correlation, de-duplication, and aggregation rules that eliminate redundant alert volumes and focus teams on business-impacting incidents</li>
+          <li>Implement AI-driven alert clustering, anomaly detection, and probable root cause analysis</li>
+          <li>Transition operations from reactive firefighting to evidence-based, predictive management</li>
+        </ul>
+      </div>
+      <div class="cap-card reveal reveal-delay-1">
+        <div class="cap-header">
+          <span class="cap-tag">SAM PROFESSIONAL</span>
+        </div>
+        <h3>Software Asset Management</h3>
+        <ul class="cap-list">
+          <li>Implement SAM Professional to deliver a complete, accurate software license position and ensure ongoing compliance</li>
+          <li>Identify license reclaim opportunities and eliminate exposure to costly vendor audits</li>
+          <li>Automate software lifecycle workflows to reduce manual overhead and improve data accuracy across the enterprise</li>
+        </ul>
+      </div>
+      <div class="cap-card reveal" style="grid-column: 1 / -1; max-width: 560px; margin: 0 auto;">
+        <div class="cap-header">
+          <span class="cap-tag">ARCHITECTURE + ADVISORY</span>
+        </div>
+        <h3>Solution Architecture &amp; Stakeholder Advisory</h3>
+        <ul class="cap-list">
+          <li>Lead customer discovery workshops and roadmap sessions with C-level sponsors, translating pain points into phased ITOM delivery plans with measurable success criteria</li>
+          <li>Author technically rigorous user stories, acceptance criteria, solution design documents, and configuration specifications</li>
+          <li>Advise on platform-native solutions over custom development to reduce long-term technical debt and accelerate time to value</li>
+          <li>Provide structured knowledge transfer that builds internal capability and sustains platform value post-engagement</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tags-cloud reveal">
+      <span class="tag featured">Discovery</span>
+      <span class="tag featured">Service Mapping</span>
+      <span class="tag featured">Event Management</span>
+      <span class="tag featured">Health Log Analytics</span>
+      <span class="tag featured">AIOps</span>
+      <span class="tag featured">CMDB / CSDM</span>
+      <span class="tag featured">SAM Professional</span>
+      <span class="tag">Agent Client Collector</span>
+      <span class="tag">MID Server</span>
+      <span class="tag">Cloud Provisioning &amp; Governance</span>
+      <span class="tag">IntegrationHub</span>
+      <span class="tag">IRE</span>
+      <span class="tag">Linux / SSH / WMI</span>
+      <span class="tag">SNMP / MIBs / OIDs</span>
+      <span class="tag">AWS / Azure / GCP</span>
+      <span class="tag">SolarWinds / Dynatrace / Splunk</span>
+      <span class="tag">PowerShell</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-label">// 03 — Experience</div>
+      <h2 class="section-title">Where I've Delivered Value</h2>
+      <p class="section-desc">A track record of ITOM and ITAM outcomes across consulting, banking, and enterprise environments.</p>
+    </div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-meta">
+          <div class="timeline-co">ServiceNow</div>
+          <div class="timeline-period">07/2021 – PRESENT</div>
+          <div class="timeline-role">Senior Technical Consultant<br>Expert Implementation Services</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-outcomes">
+            <div class="outcome-row">Owned end-to-end ITOM Health architecture for enterprise customers — reducing event noise and measurably improving service health visibility across complex hybrid environments.</div>
+            <div class="outcome-row">Led C-level roadmap sessions translating operational pain points into structured ITOM delivery plans, with measurable targets for MTTD, MTTR, and noise reduction.</div>
+            <div class="outcome-row">Designed event ingestion strategies across MID Servers, SNMP, syslog, REST, and webhooks — consolidating disparate monitoring toolsets into a single actionable operational view.</div>
+            <div class="outcome-row">Architected Health Log Analytics pipelines enabling log-to-event insight capabilities that surfaced anomalies and probable root causes before service-affecting escalation.</div>
+            <div class="outcome-row">Leveraged AIOps capabilities — alert clustering, anomaly detection, probable root cause — to transition customers from reactive response to predictive, evidence-based operations.</div>
+            <div class="outcome-row">Ensured CMDB integrity and CSDM alignment across all deliverables, establishing the trusted configuration foundation required for service impact analysis and AIOps correlation.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-meta">
+          <div class="timeline-co">Société Générale</div>
+          <div class="timeline-period">02/2019 – 07/2021</div>
+          <div class="timeline-role">Specialist ITOM Engineer</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-outcomes">
+            <div class="outcome-row">Architected Discovery and Service Mapping solutions that established accurate, continuously maintained visibility across hybrid infrastructure — reducing CMDB data gaps for change and incident decisions.</div>
+            <div class="outcome-row">Designed event correlation rules and AIOps policies consolidating SolarWinds, Dynatrace, and Splunk signals — allowing SRE teams to focus exclusively on business-impacting incidents.</div>
+            <div class="outcome-row">Developed custom Discovery patterns for non-standard infrastructure, closing blind spots that previously contributed to undetected failures and prolonged incident resolution.</div>
+            <div class="outcome-row">Drove post-incident reviews implementing preventive measures that reduced failure recurrence and improved service availability and SLA performance.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-meta">
+          <div class="timeline-co">Infosys Limited</div>
+          <div class="timeline-period">02/2018 – 02/2019</div>
+          <div class="timeline-role">ITOM Engineer</div>
+        </div>
+        <div class="timeline-body">
+          <div class="timeline-outcomes">
+            <div class="outcome-row">Architected and governed enterprise CMDB, delivering accurate service visibility that directly supported faster incident resolution, change risk assessment, and informed business decisions.</div>
+            <div class="outcome-row">Established IRE rules and data quality frameworks — transforming the CMDB into a trusted, audit-ready system of record across multi-source environments.</div>
+            <div class="outcome-row">Designed KPIs, health dashboards, and maturity reports that gave leadership measurable confidence in CMDB reliability, driving continuous improvement and reducing data debt.</div>
+            <div class="outcome-row">Integrated CMDB with cloud platforms, monitoring tools, asset systems, and CI/CD pipelines — automating CI lifecycle management and eliminating manual data maintenance overhead.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="wrapper">
+    <div class="section-header reveal">
+      <div class="section-label">// 04 — Credentials</div>
+      <h2 class="section-title">Certifications &amp; Recognition</h2>
+      <p class="section-desc">Validated expertise across every major ServiceNow ITOM and ITAM product domain.</p>
+    </div>
+    <div class="certs-grid reveal">
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CIS — Discovery</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CIS — Data Foundations (CMDB &amp; CSDM)</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CIS — Software Asset Management</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CIS — Service Mapping</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">CIS — Event Management</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🏅</div>
+        <div>
+          <div class="cert-name">Certified System Administrator (CSA)</div>
+          <div class="cert-issuer">SERVICENOW</div>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">📜</div>
+        <div>
+          <div class="cert-name">ITIL V3 Foundation</div>
+          <div class="cert-issuer">AXELOS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section id="contact">
+  <div class="wrapper">
+    <div class="cta-section reveal">
+      <div class="section-label" style="margin-bottom:20px;">// Contact</div>
+      <div class="cta-contact">
+        <a href="mailto:nimishvaibhav_p@outlook.com" class="contact-item">
+          <span class="dot"></span>nimishvaibhav_p@outlook.com
+        </a>
+        <a href="https://linkedin.com/in/nimishvaibhav" target="_blank" class="contact-item">
+          <span class="dot"></span>linkedin.com/in/nimishvaibhav
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrapper">
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 NIMISH VAIBHAV — ITOM &amp; ITAM CONSULTANT</span>
+      <span class="footer-copy">INDIA</span>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Counter animation for hero stats
+  function animateCounter(el, target, suffix) {
+    let start = 0;
+    const dur = 1400;
+    const step = (timestamp) => {
+      if (!start) start = timestamp;
+      const progress = Math.min((timestamp - start) / dur, 1);
+      const val = Math.floor(progress * target);
+      el.textContent = val + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+</script>
+</body>
+</html>
